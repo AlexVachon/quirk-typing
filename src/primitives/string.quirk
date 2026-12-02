@@ -1,4 +1,5 @@
 from typing.collections.list use { List }
+from typing.collections.bytes use { Bytes }
 from typing.interfaces.primitive use { Primitive }
 from typing.interfaces.comparable use { Comparable }
 from typing.interfaces.sizeable use { Sizeable }
@@ -192,6 +193,13 @@ struct String : Primitive, Comparable, Sizeable, Iterable, Representable {
         @returns: List
         ---
         define codes(self) -> List
+
+        ---
+        The string's exact bytes (its UTF-8): `"é".bytes()` is
+        `Bytes([0xc3, 0xa9])` — `codes()` gives characters (`[233]`).
+        @returns: Bytes
+        ---
+        define bytes(self) -> Bytes
 
         ---
         Returns `true` if the string has zero characters.

@@ -8,7 +8,8 @@ from .collections use {
     Map, MapIterator, MapPairIterator,
     Tuple, TupleIterator,
     Set, SetIterator,
-    Queue, QueueIterator
+    Queue, QueueIterator,
+    Bytes, BytesIterator
 }
 
 from .interfaces use {

@@ -32,6 +32,7 @@ from .collections use {
     Map, MapIterator, MapPairIterator,
     Set, SetIterator,
     Queue, QueueIterator,
+    Bytes, BytesIterator,
     Tuple, TupleIterator
 }
 

@@ -1,0 +1,164 @@
+from typing.primitives.string use { String }
+from typing.collections.list use { List }
+from typing.interfaces.printable use { Printable }
+from typing.interfaces.sizeable use { Sizeable }
+from typing.interfaces.iterable use { Iterable }
+from typing.interfaces.iterator use { Iterator }
+
+struct BytesIterator : Iterator {
+    _bytes_ref: Bytes
+    _idx: Int
+
+    extern {
+        define __init(self, b: Bytes) -> void
+        define __has_next(self) -> Bool
+        define __next(self) -> Any
+    }
+}
+
+---
+A mutable sequence of bytes (each an Int, 0-255), like Python's bytearray:
+binary data such as a network frame, a file format, a hash. `b[i]`,
+`b[i] = v`, `b[a:b]`, `+`, `*`, `==`, `in`, `for x in b`. A String's exact
+bytes: `s.bytes()`; the text they encode: `b.decode()` (needs compiler 7.94.0).
+
+@example:
+b := Bytes([0x81, 0x05])
+b.extend("hello".bytes())
+print(b[0] & 0x0f)         // 1
+print(b.length())          // 7
+print(b[2:].decode())      // hello
+print(b.hex())             // 810568656c6c6f
+---
+struct Bytes : Printable, Sizeable, Iterable {
+    _data: Any
+    _length: Int
+    _capacity: Int
+
+    extern {
+        ---
+        `Bytes()`: empty; `Bytes([0x81, 0, 255])`: those bytes (each 0-255,
+        else ValueError); `Bytes(4)`: four zero bytes; `Bytes("text")`: its
+        bytes (UTF-8); `Bytes(other)`: a copy.
+        @param values: Any
+        ---
+        define __init(self, values: Any = null) -> void
+        define __del(self) -> void
+
+        ---
+        How many bytes.
+        @returns: Int
+        ---
+        define length(self) -> Int
+
+        ---
+        Returns `true` if there are no bytes.
+        @returns: Bool
+        ---
+        define is_empty(self) -> Bool
+
+        ---
+        Byte `index` as an Int (negative: from the end). IndexError past either end.
+        @returns: Int
+        ---
+        define __get(self, index: Int) -> Int
+
+        ---
+        Sets byte `index` (negative: from the end) to `value` (0-255, else ValueError).
+        ---
+        define __set(self, index: Int, value: Int) -> void
+
+        ---
+        The bytes from `start` up to (not including) `end`, as new Bytes —
+        `b[start:end]`. Negative counts from the end; out of range is clamped.
+        @returns: Bytes
+        ---
+        define slice(self, start: Int, end: Int) -> Bytes
+
+        ---
+        Where `sub` first starts at or after `start`, or -1.
+        @returns: Int
+        ---
+        define find(self, sub: Bytes, start: Int = 0) -> Int
+
+        ---
+        Whether `x` is in it: a byte (an Int) or a run of bytes (Bytes) — `x in b`.
+        @returns: Bool
+        ---
+        define contains(self, x: Any) -> Bool
+
+        ---
+        Whether it starts with `prefix`.
+        @returns: Bool
+        ---
+        define startswith(self, prefix: Bytes) -> Bool
+
+        ---
+        Whether it ends with `suffix`.
+        @returns: Bool
+        ---
+        define endswith(self, suffix: Bytes) -> Bool
+
+        ---
+        Adds one byte (0-255, else ValueError) at the end.
+        ---
+        define append(self, value: Int) -> void
+
+        ---
+        Adds `other`'s bytes at the end.
+        ---
+        define extend(self, other: Bytes) -> void
+
+        ---
+        Removes every byte.
+        ---
+        define clear(self) -> void
+
+        ---
+        New Bytes: these, then `other`'s — `a + b`.
+        @returns: Bytes
+        ---
+        define __add(self, other: Bytes) -> Bytes
+
+        ---
+        New Bytes: these `times` times over — `b * 3`.
+        @returns: Bytes
+        ---
+        define __mul(self, times: Int) -> Bytes
+
+        define __eq(self, other: Bytes) -> Bool
+        define __ne(self, other: Bytes) -> Bool
+
+        ---
+        A copy (changing one doesn't change the other).
+        @returns: Bytes
+        ---
+        define copy(self) -> Bytes
+
+        ---
+        The text the bytes encode (UTF-8), as a String — every byte kept.
+        @returns: String
+        ---
+        define decode(self) -> String
+
+        ---
+        The bytes as hexadecimal, two lowercase digits each (`"8100ff"`).
+        @returns: String
+        ---
+        define hex(self) -> String
+
+        ---
+        The bytes as a List of Ints.
+        @returns: List
+        ---
+        define to_list(self) -> List
+
+        define __iter(self) -> BytesIterator
+
+        ---
+        As Python writes bytes: `b"\x81\x00A"`.
+        @returns: String
+        ---
+        define __str(self) -> String
+    }
+}
