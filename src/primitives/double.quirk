@@ -30,6 +30,7 @@ struct Double : Primitive, Comparable, Parseable {
         @throws ValueError — if the value is negative
         ---
         define sqrt(self) -> Double
+        define pow(self, exponent: Double) -> Double
 
         ---
         Parses a string as a floating-point number.
