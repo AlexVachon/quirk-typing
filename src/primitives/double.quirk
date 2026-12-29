@@ -30,6 +30,12 @@ struct Double : Primitive, Comparable, Parseable {
         @throws ValueError — if the value is negative
         ---
         define sqrt(self) -> Double
+
+        ---
+        Raises this Double to the given exponent.
+        @param exponent: The exponent to raise this value to.
+        @returns: Double
+        ---
         define pow(self, exponent: Double) -> Double
 
         ---
